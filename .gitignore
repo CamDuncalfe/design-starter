@@ -1,0 +1,12 @@
+# Generated files (created during setup)
+generated/design-tokens.css
+generated/globals.css
+.designrules
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

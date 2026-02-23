@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Starter — Configure Your Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Lora:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-active: #2563eb;
+      --text-1: #111827;
+      --text-2: #4b5563;
+      --text-3: #9ca3af;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --radius: 12px;
+      --font: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-1);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      color: white;
+      padding: 64px 24px 56px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── Layout ── */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; }
+      .preview-panel { position: static !important; }
+    }
+
+    .config-panel { display: flex; flex-direction: column; gap: 40px; }
+
+    /* ── Sections ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    /* ── Option Cards ── */
+    .options { display: grid; gap: 10px; }
+    .options-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .options-3 { grid-template-columns: repeat(3, 1fr); }
+    .options-5 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+
+    .option-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      position: relative;
+      user-select: none;
+    }
+
+    .option-card:hover {
+      border-color: #d1d5db;
+      background: #f9fafb;
+    }
+
+    .option-card.selected {
+      border-color: var(--border-active);
+      background: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .option-card .icon { font-size: 24px; margin-bottom: 8px; }
+    .option-card .name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+    .option-card .desc { font-size: 12px; color: var(--text-3); line-height: 1.4; }
+
+    /* ── Color Swatches ── */
+    .color-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .color-swatch {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+
+    .color-swatch:hover { transform: scale(1.1); }
+    .color-swatch.selected {
+      border-color: var(--text-1);
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+      transform: scale(1.1);
+    }
+
+    .color-swatch.neutral {
+      background: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%) !important;
+    }
+
+    .hex-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .hex-input {
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      width: 120px;
+      background: var(--surface);
+    }
+
+    .hex-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .palette-preview {
+      display: flex;
+      gap: 2px;
+      margin-top: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 40px;
+    }
+
+    .palette-shade { flex: 1; transition: background 0.2s; }
+
+    /* ── Font Preview Cards ── */
+    .font-card { padding: 20px; }
+    .font-card .font-heading {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .font-card .font-body {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    /* ── Density Preview ── */
+    .density-demo {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .density-block {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--border);
+    }
+
+    /* ── Radius Preview ── */
+    .radius-demo {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .radius-btn {
+      padding: 8px 20px;
+      background: var(--accent);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      pointer-events: none;
+    }
+
+    .radius-card-demo {
+      width: 48px; height: 36px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* ── Preview Panel ── */
+    .preview-panel {
+      position: sticky;
+      top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+
+    .preview-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      margin-bottom: 20px;
+    }
+
+    .preview-section { margin-bottom: 24px; }
+    .preview-section:last-child { margin-bottom: 0; }
+
+    #previewHeading {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      transition: font-family 0.2s;
+    }
+
+    #previewBody {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-2);
+      margin-bottom: 0;
+      transition: font-family 0.2s;
+    }
+
+    .preview-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    #previewBtnPrimary {
+      padding: 10px 22px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: default;
+      transition: background 0.2s, border-radius 0.2s;
+    }
+
+    #previewBtnSecondary {
+      padding: 10px 22px;
+      background: transparent;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: default;
+      transition: border-color 0.2s, border-radius 0.2s, color 0.2s;
+    }
+
+    .preview-card {
+      border: 1px solid var(--border);
+      padding: 20px;
+      transition: border-radius 0.2s, box-shadow 0.2s;
+    }
+
+    .preview-card-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .preview-card-desc {
+      font-size: 13px;
+      color: var(--text-3);
+      line-height: 1.4;
+    }
+
+    .preview-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text-1);
+      transition: border-radius 0.2s;
+    }
+
+    .preview-input-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    /* ── Generate Button ── */
+    .generate-section {
+      text-align: center;
+      padding: 40px 0 0;
+    }
+
+    .generate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: var(--accent);
+      color: white;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .generate-btn:hover { background: #1d4ed8; }
+    .generate-btn:active { transform: scale(0.98); }
+
+    .generate-btn.success {
+      background: #16a34a;
+      pointer-events: none;
+    }
+
+    .generate-hint {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-top: 12px;
+    }
+
+    /* ── Animations ── */
+    @keyframes checkIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .check-anim { animation: checkIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">Design Starter v1.0</div>
+    <h1>Configure your design system</h1>
+    <p>Answer 6 questions. Get a complete, professional token system for your project.</p>
+  </div>
+
+  <div class="main">
+    <!-- Config Panel -->
+    <div class="config-panel">
+
+      <!-- 1. Color Mode -->
+      <div class="section">
+        <div class="section-label">Step 1 of 6</div>
+        <div class="section-title">Color Mode</div>
+        <div class="options options-row options-3" data-group="colorMode">
+          <div class="option-card selected" data-value="light">
+            <div class="icon">☀️</div>
+            <div class="name">Light</div>
+            <div class="desc">Clean, bright interface</div>
+          </div>
+          <div class="option-card" data-value="dark">
+            <div class="icon">🌙</div>
+            <div class="name">Dark</div>
+            <div class="desc">Easy on the eyes</div>
+          </div>
+          <div class="option-card" data-value="both">
+            <div class="icon">🔄</div>
+            <div class="name">Both</div>
+            <div class="desc">System preference toggle</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Vibe -->
+      <div class="section">
+        <div class="section-label">Step 2 of 6</div>
+        <div class="section-title">Vibe</div>
+        <div class="options options-row options-5" data-group="vibe">
+          <div class="option-card selected" data-value="clean-minimal">
+            <div class="name">Clean & Minimal</div>
+            <div class="desc">Swiss-design inspired, whitespace-driven</div>
+          </div>
+          <div class="option-card" data-value="bold-expressive">
+            <div class="name">Bold & Expressive</div>
+            <div class="desc">Large type, vivid colors, high contrast</div>
+          </div>
+          <div class="option-card" data-value="warm-friendly">
+            <div class="name">Warm & Friendly</div>
+            <div class="desc">Soft colors, rounded, approachable</div>
+          </div>
+          <div class="option-card" data-value="sharp-technical">
+            <div class="name">Sharp & Technical</div>
+            <div class="desc">Monospace accents, precision, tight</div>
+          </div>
+          <div class="option-card" data-value="elegant-refined">
+            <div class="name">Elegant & Refined</div>
+            <div class="desc">Serif touches, luxury feel, generous</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Brand Color -->
+      <div class="section">
+        <div class="section-label">Step 3 of 6</div>
+        <div class="section-title">Brand Color</div>
+        <div class="color-grid" data-group="primaryColor">
+          <div class="color-swatch selected" data-value="#2563eb" style="background:#2563eb" title="Blue"></div>
+          <div class="color-swatch" data-value="#4f46e5" style="background:#4f46e5" title="Indigo"></div>
+          <div class="color-swatch" data-value="#16a34a" style="background:#16a34a" title="Green"></div>
+          <div class="color-swatch" data-value="#ea580c" style="background:#ea580c" title="Orange"></div>
+          <div class="color-swatch" data-value="#dc2626" style="background:#dc2626" title="Red"></div>
+          <div class="color-swatch" data-value="#0d9488" style="background:#0d9488" title="Teal"></div>
+          <div class="color-swatch" data-value="#9333ea" style="background:#9333ea" title="Purple"></div>
+          <div class="color-swatch neutral" data-value="#6b7280" title="Neutral"></div>
+        </div>
+        <div class="hex-input-row">
+          <span style="font-size:13px;color:var(--text-3)">Custom:</span>
+          <input type="text" class="hex-input" id="hexInput" placeholder="#000000" maxlength="7">
+        </div>
+        <div class="palette-preview" id="palettePreview"></div>
+      </div>
+
+      <!-- 4. Typography -->
+      <div class="section">
+        <div class="section-label">Step 4 of 6</div>
+        <div class="section-title">Typography</div>
+        <div class="options" data-group="typography">
+          <div class="option-card font-card" data-value="system">
+            <div class="font-heading" style="font-family:system-ui,-apple-system,sans-serif">System Fonts</div>
+            <div class="font-body" style="font-family:system-ui,-apple-system,sans-serif">The quick brown fox jumps over the lazy dog. Fast loading, native feel.</div>
+          </div>
+          <div class="option-card font-card selected" data-value="modernSans">
+            <div class="font-heading" style="font-family:'Inter',sans-serif">Inter — Modern Sans</div>
+            <div class="font-body" style="font-family:'Inter',sans-serif">The quick brown fox jumps over the lazy dog. Clean, professional, screen-optimized.</div>
+          </div>
+          <div class="option-card font-card" data-value="geometricSans">
+            <div class="font-heading" style="font-family:'Plus Jakarta Sans',sans-serif">Plus Jakarta Sans — Geometric</div>
+            <div class="font-body" style="font-family:'Plus Jakarta Sans',sans-serif">The quick brown fox jumps over the lazy dog. Contemporary, warm, friendly.</div>
+          </div>
+          <div class="option-card font-card" data-value="serifCombo">
+            <div class="font-heading" style="font-family:'Fraunces',Georgia,serif">Fraunces + Inter — Serif Combo</div>
+            <div class="font-body" style="font-family:'Inter',sans-serif">The quick brown fox jumps over the lazy dog. Editorial, premium, distinctive.</div>
+          </div>
+          <div class="option-card font-card" data-value="monoForward">
+            <div class="font-heading" style="font-family:'JetBrains Mono',monospace">JetBrains Mono — Mono Forward</div>
+            <div class="font-body" style="font-family:'Inter',sans-serif">The quick brown fox jumps over the lazy dog. Dev aesthetic, technical precision.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Density -->
+      <div class="section">
+        <div class="section-label">Step 5 of 6</div>
+        <div class="section-title">Density</div>
+        <div class="options options-row options-3" data-group="density">
+          <div class="option-card" data-value="spacious">
+            <div class="name">Spacious</div>
+            <div class="desc">Generous whitespace</div>
+            <div class="density-demo" style="gap:10px;margin-top:12px">
+              <div class="density-block"></div>
+              <div class="density-block"></div>
+              <div class="density-block"></div>
+            </div>
+          </div>
+          <div class="option-card selected" data-value="balanced">
+            <div class="name">Balanced</div>
+            <div class="desc">Comfortable default</div>
+            <div class="density-demo" style="gap:6px;margin-top:12px">
+              <div class="density-block"></div>
+              <div class="density-block"></div>
+              <div class="density-block"></div>
+            </div>
+          </div>
+          <div class="option-card" data-value="compact">
+            <div class="name">Compact</div>
+            <div class="desc">Dense, information-rich</div>
+            <div class="density-demo" style="gap:3px;margin-top:12px">
+              <div class="density-block"></div>
+              <div class="density-block"></div>
+              <div class="density-block"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Border Radius -->
+      <div class="section">
+        <div class="section-label">Step 6 of 6</div>
+        <div class="section-title">Corner Style</div>
+        <div class="options options-row options-3" data-group="borderRadius">
+          <div class="option-card" data-value="sharp">
+            <div class="name">Sharp</div>
+            <div class="desc">Serious, technical</div>
+            <div class="radius-demo">
+              <div class="radius-btn" style="border-radius:3px">Button</div>
+              <div class="radius-card-demo" style="border-radius:3px"></div>
+            </div>
+          </div>
+          <div class="option-card selected" data-value="rounded">
+            <div class="name">Rounded</div>
+            <div class="desc">Modern default</div>
+            <div class="radius-demo">
+              <div class="radius-btn" style="border-radius:8px">Button</div>
+              <div class="radius-card-demo" style="border-radius:8px"></div>
+            </div>
+          </div>
+          <div class="option-card" data-value="pill">
+            <div class="name">Pill</div>
+            <div class="desc">Playful, soft</div>
+            <div class="radius-demo">
+              <div class="radius-btn" style="border-radius:9999px">Button</div>
+              <div class="radius-card-demo" style="border-radius:9999px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate -->
+      <div class="generate-section">
+        <button class="generate-btn" id="generateBtn" onclick="generate()">
+          <span id="btnIcon">🎨</span>
+          <span id="btnText">Generate Design System</span>
+        </button>
+        <div class="generate-hint">Creates design-tokens.css, globals.css, and .designrules in your project</div>
+      </div>
+
+    </div>
+
+    <!-- Preview Panel -->
+    <div class="preview-panel">
+      <div class="preview-label">Live Preview</div>
+
+      <div class="preview-section">
+        <div id="previewHeading">Beautiful by default</div>
+        <p id="previewBody">Your design system enforces professional standards on every prompt. No more generic AI output.</p>
+      </div>
+
+      <div class="preview-section">
+        <div class="preview-buttons">
+          <div id="previewBtnPrimary">Get Started</div>
+          <div id="previewBtnSecondary">Learn More</div>
+        </div>
+      </div>
+
+      <div class="preview-section">
+        <div class="preview-card" id="previewCard">
+          <div class="preview-card-title" id="previewCardTitle">Card Component</div>
+          <div class="preview-card-desc">This is how cards will look with your current selections.</div>
+        </div>
+      </div>
+
+      <div class="preview-section">
+        <div class="preview-input-label">Email address</div>
+        <input type="text" class="preview-input" id="previewInput" placeholder="you@example.com" readonly>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── State ──
+    const state = {
+      colorMode: 'light',
+      vibe: 'clean-minimal',
+      primaryColor: '#2563eb',
+      typography: 'modernSans',
+      density: 'balanced',
+      borderRadius: 'rounded'
+    };
+
+    // ── Font mappings ──
+    const fontMap = {
+      system:        { heading: "system-ui, -apple-system, sans-serif", body: "system-ui, -apple-system, sans-serif" },
+      modernSans:    { heading: "'Inter', sans-serif", body: "'Inter', sans-serif" },
+      geometricSans: { heading: "'Plus Jakarta Sans', sans-serif", body: "'Plus Jakarta Sans', sans-serif" },
+      serifCombo:    { heading: "'Fraunces', Georgia, serif", body: "'Inter', sans-serif" },
+      monoForward:   { heading: "'JetBrains Mono', monospace", body: "'Inter', sans-serif" }
+    };
+
+    const radiusMap = {
+      sharp: { btn: '3px', card: '4px', input: '4px' },
+      rounded: { btn: '8px', card: '12px', input: '8px' },
+      pill: { btn: '9999px', card: '16px', input: '8px' }
+    };
+
+    // ── Color utilities ──
+    function hexToHSL(hex) {
+      hex = hex.replace('#', '');
+      const r = parseInt(hex.substr(0,2), 16) / 255;
+      const g = parseInt(hex.substr(2,2), 16) / 255;
+      const b = parseInt(hex.substr(4,2), 16) / 255;
+      const max = Math.max(r,g,b), min = Math.min(r,g,b);
+      let h, s, l = (max+min)/2;
+      if (max === min) { h = s = 0; }
+      else {
+        const d = max - min;
+        s = l > 0.5 ? d/(2-max-min) : d/(max+min);
+        switch(max) {
+          case r: h = ((g-b)/d + (g<b?6:0))/6; break;
+          case g: h = ((b-r)/d + 2)/6; break;
+          case b: h = ((r-g)/d + 4)/6; break;
+        }
+      }
+      return { h: Math.round(h*360), s: Math.round(s*100), l: Math.round(l*100) };
+    }
+
+    function hslToCSS(h, s, l) { return `hsl(${h}, ${s}%, ${l}%)`; }
+
+    function generateShades(hex) {
+      const { h, s } = hexToHSL(hex);
+      const lightnesses = [97, 93, 85, 74, 63, 56, 46, 38, 31, 25, 16];
+      return lightnesses.map(l => hslToCSS(h, Math.min(100, s), l));
+    }
+
+    // ── Option card click handlers ──
+    document.querySelectorAll('[data-group]').forEach(group => {
+      const groupName = group.dataset.group;
+
+      if (groupName === 'primaryColor') {
+        // Color swatches
+        group.querySelectorAll('.color-swatch').forEach(swatch => {
+          swatch.addEventListener('click', () => {
+            group.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+            swatch.classList.add('selected');
+            state.primaryColor = swatch.dataset.value;
+            document.getElementById('hexInput').value = swatch.dataset.value;
+            updatePreview();
+          });
+        });
+      } else {
+        // Regular option cards
+        group.querySelectorAll('.option-card').forEach(card => {
+          card.addEventListener('click', () => {
+            group.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state[groupName] = card.dataset.value;
+            updatePreview();
+          });
+        });
+      }
+    });
+
+    // Hex input
+    document.getElementById('hexInput').addEventListener('input', (e) => {
+      let val = e.target.value;
+      if (val && !val.startsWith('#')) val = '#' + val;
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+        state.primaryColor = val;
+        // Deselect swatches
+        document.querySelectorAll('.color-swatch').forEach(s => {
+          s.classList.toggle('selected', s.dataset.value.toLowerCase() === val.toLowerCase());
+        });
+        updatePreview();
+      }
+    });
+
+    // ── Update preview ──
+    function updatePreview() {
+      const { primaryColor, typography, borderRadius, vibe } = state;
+      const fonts = fontMap[typography] || fontMap.modernSans;
+      const radii = radiusMap[borderRadius] || radiusMap.rounded;
+
+      // Colors
+      const hsl = hexToHSL(primaryColor);
+      const accentBg = hslToCSS(hsl.h, Math.min(100, hsl.s), 56);
+      const accentBorder = hslToCSS(hsl.h, Math.min(80, hsl.s - 10), 74);
+
+      document.documentElement.style.setProperty('--accent', accentBg);
+      document.documentElement.style.setProperty('--accent-light', hslToCSS(hsl.h, Math.min(100, hsl.s + 10), 96));
+      document.documentElement.style.setProperty('--border-active', accentBg);
+
+      // Preview elements
+      const heading = document.getElementById('previewHeading');
+      const body = document.getElementById('previewBody');
+      const btnP = document.getElementById('previewBtnPrimary');
+      const btnS = document.getElementById('previewBtnSecondary');
+      const card = document.getElementById('previewCard');
+      const input = document.getElementById('previewInput');
+
+      heading.style.fontFamily = fonts.heading;
+      body.style.fontFamily = fonts.body;
+
+      btnP.style.background = accentBg;
+      btnP.style.borderRadius = radii.btn;
+      btnS.style.borderRadius = radii.btn;
+      btnS.style.border = `1.5px solid ${accentBorder}`;
+      btnS.style.color = accentBg;
+
+      card.style.borderRadius = radii.card;
+      input.style.borderRadius = radii.input;
+
+      // Vibe-specific weight
+      const weightMap = {
+        'clean-minimal': 600,
+        'bold-expressive': 800,
+        'warm-friendly': 700,
+        'sharp-technical': 600,
+        'elegant-refined': 500
+      };
+      heading.style.fontWeight = weightMap[vibe] || 600;
+
+      // Palette preview
+      const shades = generateShades(primaryColor);
+      const palette = document.getElementById('palettePreview');
+      palette.innerHTML = shades.map(c => `<div class="palette-shade" style="background:${c}"></div>`).join('');
+    }
+
+    // ── Generate ──
+    async function generate() {
+      const btn = document.getElementById('generateBtn');
+      const icon = document.getElementById('btnIcon');
+      const text = document.getElementById('btnText');
+
+      btn.disabled = true;
+      text.textContent = 'Generating...';
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          btn.classList.add('success');
+          icon.innerHTML = '<span class="check-anim">✅</span>';
+          text.textContent = 'Done! Return to Claude Code';
+          document.querySelector('.generate-hint').textContent =
+            'Design system files generated. This server will shut down automatically.';
+        } else {
+          throw new Error(data.error || 'Generation failed');
+        }
+      } catch (e) {
+        text.textContent = 'Error: ' + e.message;
+        btn.disabled = false;
+        setTimeout(() => {
+          icon.textContent = '🎨';
+          text.textContent = 'Generate Design System';
+        }, 3000);
+      }
+    }
+
+    // ── Init ──
+    document.getElementById('hexInput').value = state.primaryColor;
+    updatePreview();
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "name": "Bold & Expressive",
+  "description": "High contrast, large type, strong colors. Makes a statement.",
+  "typography": {
+    "scaleRatio": 1.333,
+    "headingWeight": 800,
+    "bodyWeight": 400,
+    "headingLineHeight": 1.05,
+    "bodyLineHeight": 1.6,
+    "headingLetterSpacing": "-0.03em",
+    "bodyLetterSpacing": "normal",
+    "uppercaseTracking": "0.06em",
+    "fontRecommendations": {
+      "system": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "modernSans": "'DM Sans', system-ui, sans-serif",
+      "geometricSans": "'Plus Jakarta Sans', system-ui, sans-serif",
+      "serifCombo": {
+        "heading": "'Playfair Display', Georgia, serif",
+        "body": "'DM Sans', system-ui, sans-serif"
+      },
+      "monoForward": {
+        "heading": "'Fira Code', monospace",
+        "body": "'DM Sans', system-ui, sans-serif",
+        "accent": "'Fira Code', monospace"
+      }
+    }
+  },
+  "spacing": {
+    "sectionMultiplier": 1.4,
+    "componentPadding": "generous",
+    "sectionSpacing": {
+      "sm": { "min": "3rem", "max": "6rem" },
+      "md": { "min": "4rem", "max": "8rem" },
+      "lg": { "min": "6rem", "max": "10rem" }
+    }
+  },
+  "colors": {
+    "grayTint": 0.12,
+    "saturationLevel": "vivid",
+    "backgroundLight": "hsl(0 0% 100%)",
+    "backgroundDark": "hsl(var(--hue) 15% 6%)",
+    "accentUsage": "liberal"
+  },
+  "components": {
+    "shadowIntensity": "strong",
+    "borderWeight": "2px",
+    "borderColor": "gray-300",
+    "preferBordersOverShadows": false,
+    "buttonStyle": "solid-bold",
+    "inputStyle": "bordered-thick"
+  },
+  "animation": {
+    "duration": "200ms",
+    "easing": "ease-out",
+    "hoverTransform": "translateY(-2px)",
+    "pageTransitions": true
+  }
+}

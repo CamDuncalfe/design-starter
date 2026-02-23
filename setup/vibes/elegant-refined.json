@@ -1,0 +1,59 @@
+{
+  "name": "Elegant & Refined",
+  "description": "Serif touches, generous spacing, luxury feel. Quiet confidence.",
+  "typography": {
+    "scaleRatio": 1.333,
+    "headingWeight": 500,
+    "bodyWeight": 400,
+    "headingLineHeight": 1.15,
+    "bodyLineHeight": 1.7,
+    "headingLetterSpacing": "-0.01em",
+    "bodyLetterSpacing": "0.005em",
+    "uppercaseTracking": "0.12em",
+    "fontRecommendations": {
+      "system": "Georgia, 'Times New Roman', serif",
+      "modernSans": "'Inter', system-ui, sans-serif",
+      "geometricSans": "'Outfit', system-ui, sans-serif",
+      "serifCombo": {
+        "heading": "'Fraunces', Georgia, serif",
+        "body": "'Source Sans 3', system-ui, sans-serif"
+      },
+      "monoForward": {
+        "heading": "'JetBrains Mono', monospace",
+        "body": "'Source Sans 3', system-ui, sans-serif",
+        "accent": "'JetBrains Mono', monospace"
+      }
+    }
+  },
+  "spacing": {
+    "sectionMultiplier": 1.5,
+    "componentPadding": "generous",
+    "sectionSpacing": {
+      "sm": { "min": "3rem", "max": "6rem" },
+      "md": { "min": "4.5rem", "max": "9rem" },
+      "lg": { "min": "6rem", "max": "12rem" }
+    }
+  },
+  "colors": {
+    "grayTint": 0.1,
+    "grayTintHue": 30,
+    "saturationLevel": "desaturated",
+    "backgroundLight": "hsl(40 20% 98%)",
+    "backgroundDark": "hsl(30 10% 7%)",
+    "accentUsage": "restrained"
+  },
+  "components": {
+    "shadowIntensity": "subtle",
+    "borderWeight": "1px",
+    "borderColor": "gray-200",
+    "preferBordersOverShadows": false,
+    "buttonStyle": "outlined-elegant",
+    "inputStyle": "underlined"
+  },
+  "animation": {
+    "duration": "250ms",
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "hoverTransform": "none",
+    "pageTransitions": true
+  }
+}
